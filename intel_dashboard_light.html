@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Signal Quarterly — India's Quiet Warning, May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4ede0;
+    --paper-2: #ebe2d1;
+    --paper-3: #e0d5bf;
+    --ink: #1a1612;
+    --ink-2: #2d2820;
+    --ink-soft: #4a4338;
+    --ink-mute: #7a7064;
+    --rule: #1a1612;
+    --rule-soft: #c4b89c;
+    --accent: #b8341c;
+    --accent-deep: #8a2613;
+    --gold: #a08144;
+    --teal: #1f5f5b;
+    --indigo: #2a3a6b;
+    --olive: #6b6635;
+    --serif-display: 'Playfair Display', 'Georgia', serif;
+    --serif-body: 'Cormorant Garamond', 'Georgia', serif;
+    --sans: 'Work Sans', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Paper grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+    position: relative;
+    z-index: 2;
+  }
+  .masthead-left, .masthead-right {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+  .masthead-right { text-align: right; }
+  .masthead-title {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0.02em;
+  }
+  .masthead-title b { font-style: normal; font-weight: 700; }
+
+  /* ============ STICKY UTILITY BAR ============ */
+  .util-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 32px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+  .util-bar .pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--paper-2);
+  }
+  .pulse-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  .ticker {
+    flex: 1;
+    overflow: hidden;
+    margin: 0 24px;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ticker-track {
+    display: inline-flex;
+    gap: 36px;
+    white-space: nowrap;
+    animation: scroll 70s linear infinite;
+  }
+  .ticker-track span { color: var(--paper-3); }
+  .ticker-track span b { color: var(--paper); font-weight: 500; }
+  .ticker-track .up { color: #e8a87c; }
+  .ticker-track .dn { color: #a8c8b8; }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 80px 32px 100px;
+    border-bottom: 1px solid var(--ink);
+    overflow: hidden;
+    background: var(--paper);
+  }
+  /* India map SVG as background */
+  .hero-map {
+    position: absolute;
+    right: -80px;
+    top: 30px;
+    width: 720px;
+    height: 720px;
+    opacity: 0.10;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-map svg { width: 100%; height: 100%; }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 80px;
+    align-items: start;
+  }
+  .issue-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--accent);
+    margin-bottom: 32px;
+  }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 86px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin-bottom: 36px;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .hero-deck {
+    font-family: var(--serif-body);
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 680px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding-top: 24px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .byline b { color: var(--ink); font-weight: 600; }
+  .byline-sep { color: var(--rule-soft); }
+
+  /* Signal panel - editorial sidebar */
+  .signal-panel {
+    background: var(--paper-2);
+    border: 1px solid var(--ink);
+    padding: 32px 28px;
+    position: relative;
+  }
+  .signal-panel::before {
+    content: 'AT A GLANCE';
+    position: absolute;
+    top: -10px; left: 24px;
+    background: var(--paper);
+    padding: 0 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--ink);
+  }
+  .signal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px dotted var(--rule-soft);
+    font-size: 13px;
+  }
+  .signal-row:last-of-type { border-bottom: none; }
+  .signal-row .label {
+    font-family: var(--sans);
+    color: var(--ink-soft);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .signal-row .value {
+    font-family: var(--serif-body);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .threat-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .threat-section .lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .threat-bar {
+    height: 6px;
+    background: var(--paper-3);
+    position: relative;
+    overflow: hidden;
+  }
+  .threat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--gold) 50%, var(--accent));
+    width: 68%;
+  }
+  .threat-marks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+  .threat-marks .active { color: var(--accent); font-weight: 700; }
+
+  /* ============ NAV CONTENTS ============ */
+  .contents-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .contents-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .contents-inner::-webkit-scrollbar { display: none; }
+  .contents-inner a {
+    flex-shrink: 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 12px 14px;
+    border-right: 1px solid var(--rule-soft);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .contents-inner a:hover { color: var(--accent); }
+  .contents-inner a.active { color: var(--accent); }
+  .contents-inner a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .nav-num { color: var(--ink-mute); margin-right: 6px; }
+
+  /* ============ MAIN ============ */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+  }
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    position: relative;
+  }
+  .sec-head {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 36px;
+    margin-bottom: 48px;
+    align-items: end;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--accent);
+  }
+  .sec-kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .sec-title {
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-size: clamp(32px, 4.2vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .sec-title em { font-style: italic; color: var(--accent); }
+  .lede {
+    font-family: var(--serif-body);
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 400;
+    max-width: 920px;
+    margin-bottom: 44px;
+  }
+  .lede:first-letter {
+    font-family: var(--serif-display);
+    font-size: 96px;
+    float: left;
+    line-height: 0.82;
+    padding: 10px 14px 0 0;
+    color: var(--accent);
+    font-weight: 900;
+  }
+  p {
+    font-family: var(--serif-body);
+    font-size: 18px;
+    color: var(--ink-2);
+    margin-bottom: 18px;
+    max-width: 880px;
+    line-height: 1.55;
+  }
+  p strong { color: var(--ink); font-weight: 600; }
+
+  /* ============ 01 BREAKDOWN ============ */
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .breakdown-cell {
+    padding: 32px 28px;
+    border-right: 1px solid var(--rule-soft);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .breakdown-cell:last-child { border-right: none; }
+  .breakdown-cell:hover { background: var(--paper-2); }
+  .breakdown-num {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 56px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .breakdown-cell h4 {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .breakdown-cell p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0;
+    font-family: var(--serif-body);
+    line-height: 1.5;
+  }
+
+  /* ============ 02 RISK CARDS ============ */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .risk-card {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 32px;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .risk-card:hover { transform: translateY(-3px); box-shadow: 4px 4px 0 var(--ink); }
+  .risk-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .risk-card.crit::before { background: var(--accent); }
+  .risk-card.high::before { background: var(--gold); }
+  .risk-card.med::before { background: var(--olive); }
+  .risk-card.low::before { background: var(--teal); }
+  .risk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .risk-card h4 {
+    font-family: var(--serif-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .risk-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 5px 11px;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+  .risk-tag.crit { color: var(--accent); border-color: var(--accent); }
+  .risk-tag.high { color: var(--gold); border-color: var(--gold); }
+  .risk-tag.med { color: var(--olive); border-color: var(--olive); }
+  .risk-tag.low { color: var(--teal); border-color: var(--teal); }
+  .risk-card p {
+    font-size: 16px;
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* ============ 03 HISTORICAL PARALLELS ============ */
+  .parallel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .parallel-card {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .parallel-card:hover { box-shadow: 6px 6px 0 var(--ink); transform: translate(-2px, -2px); }
+  .parallel-year-wrap {
+    padding: 36px 32px 8px;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--ink);
+  }
+  .parallel-year {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 84px;
+    line-height: 0.9;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+  .parallel-card h4 {
+    font-family: var(--serif-display);
+    font-size: 26px;
+    font-weight: 500;
+    padding: 24px 32px 4px;
+  }
+  .parallel-country {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0 32px 24px;
+  }
+  .parallel-score {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 18px 32px;
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    background: var(--paper-2);
+  }
+  .parallel-score .num {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .parallel-score .lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .parallel-list { padding: 24px 32px 32px; }
+  .parallel-list-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .parallel-list ul { list-style: none; }
+  .parallel-list li {
+    font-family: var(--serif-body);
+    font-size: 16px;
+    color: var(--ink-2);
+    padding: 7px 0;
+    padding-left: 20px;
+    position: relative;
+    border-bottom: 1px dotted var(--rule-soft);
+  }
+  .parallel-list li::before {
+    content: '§';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--serif-display);
+  }
+  .parallel-list li:last-child { border-bottom: none; }
+
+  /* ============ 04 TIMELINE ============ */
+  .timeline-wrap {
+    margin-top: 32px;
+    padding: 40px 0;
+  }
+  .timeline-axis {
+    position: relative;
+    height: 280px;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 2px;
+    background: var(--ink);
+  }
+  .timeline-event {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px; height: 14px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .timeline-event.now {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .timeline-event.now::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: ring 2.4s ease-out infinite;
+  }
+  @keyframes ring {
+    0% { transform: scale(0.7); opacity: 1; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  .timeline-label {
+    position: absolute;
+    text-align: center;
+    width: 150px;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .timeline-label .yr {
+    color: var(--accent);
+    font-size: 24px;
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .timeline-label.now .yr { color: var(--accent); }
+  .timeline-label.top { bottom: calc(50% + 22px); }
+  .timeline-label.bot { top: calc(50% + 22px); }
+
+  /* ============ 05+06 DATA PANELS ============ */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .data-panel {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 36px;
+  }
+  .data-panel h4 {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .data-panel .panel-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .metric-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dotted var(--rule-soft);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-name {
+    font-family: var(--serif-body);
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .metric-bar-wrap {
+    grid-column: 1 / -1;
+    height: 4px;
+    background: var(--paper-3);
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .metric-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .metric-bar.gold { background: var(--gold); }
+  .metric-bar.teal { background: var(--teal); }
+  .metric-bar.indigo { background: var(--indigo); }
+  .metric-bar.olive { background: var(--olive); }
+  .metric-val {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 500;
+    font-style: italic;
+  }
+  .metric-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .metric-tag.up { color: var(--accent); border-color: var(--accent); }
+  .metric-tag.down { color: var(--teal); border-color: var(--teal); }
+  .metric-tag.flat { color: var(--gold); border-color: var(--gold); }
+
+  /* ============ 07 CHART ============ */
+  .chart-shell {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 36px;
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .chart-title {
+    font-family: var(--serif-display);
+    font-size: 26px;
+    font-weight: 500;
+  }
+  .chart-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .chart-legend i {
+    display: inline-block;
+    width: 14px; height: 2px;
+    background: var(--accent);
+  }
+  .chart-legend i.b { background: var(--indigo); }
+  .chart-legend i.c { background: var(--teal); }
+  #priceChart { width: 100%; height: 360px; }
+
+  /* ============ 08 PSYCHOLOGY ============ */
+  .psych-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink);
+  }
+  .psych-card {
+    background: var(--paper);
+    padding: 32px 28px;
+    border-right: 1px solid var(--rule-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .psych-card:last-child { border-right: none; }
+  .psych-card:hover { background: var(--paper-2); }
+  .psych-card .quote-mark {
+    position: absolute;
+    top: 8px; right: 20px;
+    font-family: var(--serif-display);
+    font-size: 96px;
+    font-style: italic;
+    color: var(--paper-3);
+    line-height: 1;
+    font-weight: 900;
+  }
+  .psych-card h5 {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .psych-card p {
+    font-family: var(--serif-body);
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin: 0;
+    line-height: 1.55;
+    position: relative;
+  }
+
+  /* ============ 09 MARKET TABLE ============ */
+  .sector-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+  }
+  .sector-table th {
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    text-transform: uppercase;
+    font-weight: 500;
+    background: var(--paper-2);
+  }
+  .sector-table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink-2);
+    font-family: var(--serif-body);
+    font-size: 16px;
+  }
+  .sector-table tr:last-child td { border-bottom: none; }
+  .sector-table tr:hover td { background: var(--paper-2); }
+  .sector-table td:first-child {
+    font-family: var(--serif-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .impact-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border: 1px solid;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .impact-pill.neg { color: var(--accent); border-color: var(--accent); }
+  .impact-pill.pos { color: var(--teal); border-color: var(--teal); }
+  .impact-pill.vol { color: var(--gold); border-color: var(--gold); }
+  .impact-pill.sens { color: var(--indigo); border-color: var(--indigo); }
+  .heat-cell {
+    display: inline-flex;
+    width: 70px;
+    height: 8px;
+    background: var(--paper-3);
+    overflow: hidden;
+  }
+  .heat-cell i { height: 100%; }
+
+  /* ============ 10 CHAINS ============ */
+  .chain-card {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .chain-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .chain-name {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .chain-prob {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .chain-prob .num {
+    font-family: var(--serif-display);
+    font-size: 36px;
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .chain-steps {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .chain-node {
+    background: var(--paper-2);
+    border: 1px solid var(--ink);
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .chain-node:hover { background: var(--ink); color: var(--paper); }
+  .chain-arrow {
+    color: var(--accent);
+    font-family: var(--serif-display);
+    padding: 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* ============ 11 FORECAST ============ */
+  .forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink);
+  }
+  .forecast-col {
+    padding: 40px 32px;
+    border-right: 1px solid var(--rule-soft);
+    background: var(--paper);
+  }
+  .forecast-col:last-child { border-right: none; }
+  .forecast-col:nth-child(2) { background: var(--paper-2); }
+  .forecast-horizon {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .forecast-period {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 44px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .forecast-summary {
+    font-family: var(--serif-body);
+    font-size: 16px;
+    color: var(--ink-2);
+    margin-bottom: 28px;
+    line-height: 1.55;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .forecast-prob { margin-bottom: 20px; }
+  .forecast-prob-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .forecast-prob-name {
+    font-family: var(--serif-body);
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .forecast-prob-val {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .forecast-prob-bar {
+    height: 3px;
+    background: var(--paper-3);
+    overflow: hidden;
+  }
+  .forecast-prob-bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============ 12 SCENARIO ============ */
+  .scenario-panel {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scenario-panel::before {
+    content: '2028';
+    position: absolute;
+    top: 24px; right: 48px;
+    font-family: var(--serif-display);
+    font-size: 200px;
+    color: rgba(244,237,224,0.06);
+    letter-spacing: -0.05em;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.8;
+  }
+  .scenario-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .scenario-title {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 44px;
+    font-weight: 400;
+    margin-bottom: 28px;
+    line-height: 1.1;
+    max-width: 820px;
+    position: relative;
+  }
+  .scenario-body {
+    font-family: var(--serif-body);
+    font-size: 19px;
+    color: var(--paper-2);
+    max-width: 880px;
+    margin-bottom: 36px;
+    line-height: 1.55;
+    position: relative;
+  }
+  .outcome-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    position: relative;
+  }
+  .outcome-list li {
+    padding: 16px 20px;
+    background: rgba(244,237,224,0.04);
+    border-left: 2px solid var(--gold);
+    font-family: var(--serif-body);
+    font-size: 16px;
+    color: var(--paper);
+    line-height: 1.45;
+  }
+
+  /* ============ 13 RISK MATRIX ============ */
+  .matrix-wrap {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 0;
+  }
+  .matrix-yaxis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 20px 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-items: center;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--ink);
+  }
+  .matrix-cell {
+    background: var(--paper);
+    border-right: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 28px;
+    min-height: 200px;
+    position: relative;
+  }
+  .matrix-cell:nth-child(3n) { border-right: none; }
+  .matrix-cell:nth-last-child(-n+3) { border-bottom: none; }
+  .matrix-cell.crit { background: linear-gradient(180deg, rgba(184,52,28,0.08) 0%, var(--paper) 100%); }
+  .matrix-cell.high { background: linear-gradient(180deg, rgba(160,129,68,0.08) 0%, var(--paper) 100%); }
+  .matrix-cell.med  { background: linear-gradient(180deg, rgba(107,102,53,0.06) 0%, var(--paper) 100%); }
+  .matrix-cell.low  { background: linear-gradient(180deg, rgba(31,95,91,0.05) 0%, var(--paper) 100%); }
+  .matrix-cell h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .matrix-cell.crit h5 { color: var(--accent); }
+  .matrix-cell.high h5 { color: var(--gold); }
+  .matrix-cell.med h5  { color: var(--olive); }
+  .matrix-cell.low h5  { color: var(--teal); }
+  .matrix-cell ul { list-style: none; }
+  .matrix-cell li {
+    font-family: var(--serif-body);
+    font-size: 15px;
+    color: var(--ink-2);
+    padding: 5px 0 5px 18px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .matrix-cell li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    font-size: 8px;
+    top: 9px;
+  }
+  .matrix-cell.crit li::before { color: var(--accent); }
+  .matrix-cell.high li::before { color: var(--gold); }
+  .matrix-cell.med li::before  { color: var(--olive); }
+  .matrix-cell.low li::before  { color: var(--teal); }
+  .matrix-xaxis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 12px;
+    padding-left: 50px;
+  }
+  .matrix-xaxis span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ============ 14 VERDICT ============ */
+  .verdict-wrap {
+    background: var(--paper-2);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 80px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict-wrap::before {
+    content: '';
+    position: absolute;
+    top: 40px; right: 40px;
+    width: 280px;
+    height: 280px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%231a1612' stroke-width='0.5' d='M50 5 L55 30 L80 30 L60 45 L70 70 L50 55 L30 70 L40 45 L20 30 L45 30 Z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .verdict-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .verdict-stamp {
+    display: inline-block;
+    border: 2px solid var(--accent);
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    transform: rotate(-2deg);
+    margin-bottom: 32px;
+  }
+  .verdict-wrap h2 {
+    font-family: var(--serif-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    color: var(--ink);
+  }
+  .verdict-wrap h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .verdict-body {
+    font-family: var(--serif-body);
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin-bottom: 32px;
+    font-weight: 400;
+    max-width: 900px;
+  }
+  .verdict-body:first-of-type:first-letter {
+    font-family: var(--serif-display);
+    font-size: 96px;
+    float: left;
+    line-height: 0.82;
+    padding: 10px 14px 0 0;
+    color: var(--accent);
+    font-weight: 900;
+  }
+  .verdict-pulls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 2px solid var(--ink);
+  }
+  .verdict-pulls > div h6 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .verdict-pulls > div p {
+    font-family: var(--serif-display);
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0;
+    font-weight: 500;
+    font-style: italic;
+    max-width: none;
+  }
+
+  /* ============ COLOPHON ============ */
+  .colophon {
+    background: var(--ink);
+    color: var(--paper-3);
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .colophon-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .colophon-inner b { color: var(--gold); font-weight: 500; }
+  .colophon-title {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--paper);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-map { width: 500px; height: 500px; right: -120px; top: 100px; }
+    .breakdown-grid { grid-template-columns: repeat(2, 1fr); }
+    .breakdown-cell:nth-child(2) { border-right: none; }
+    .breakdown-cell:nth-child(1), .breakdown-cell:nth-child(2) { border-bottom: 1px solid var(--rule-soft); }
+    .risk-grid { grid-template-columns: 1fr; }
+    .parallel-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .psych-grid { grid-template-columns: repeat(2, 1fr); }
+    .forecast-grid { grid-template-columns: 1fr; }
+    .forecast-col { border-right: none; border-bottom: 1px solid var(--rule-soft); }
+    .outcome-list { grid-template-columns: 1fr; }
+    .verdict-pulls { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .masthead { flex-direction: column; gap: 8px; padding: 14px 20px; }
+    .masthead-left, .masthead-right { text-align: center; }
+    .hero { padding: 56px 20px 72px; }
+    .hero-map { display: none; }
+    main { padding: 0 20px; }
+    section { padding: 56px 0; }
+    .sec-head { grid-template-columns: 1fr; gap: 16px; }
+    .sec-num { width: fit-content; }
+    .breakdown-grid { grid-template-columns: 1fr; }
+    .breakdown-cell { border-right: none; border-bottom: 1px solid var(--rule-soft); }
+    .psych-grid { grid-template-columns: 1fr; }
+    .psych-card { border-right: none; border-bottom: 1px solid var(--rule-soft); }
+    .scenario-panel { padding: 40px 24px; }
+    .verdict-wrap { padding: 56px 24px; }
+    .contents-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<div class="masthead">
+  <div class="masthead-left">Vol. XII · No. 026</div>
+  <div class="masthead-title"><em>The</em> <b>Signal Quarterly</b></div>
+  <div class="masthead-right">11 May 2026 · ₹ 0 · Edition India</div>
+</div>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="util-bar">
+  <span class="pulse">
+    <span class="pulse-dot"></span>
+    South Asia Desk
+  </span>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Brent <b>$94.12</b> <span class="up">▲ 2.4%</span></span>
+      <span>WTI <b>$89.47</b> <span class="up">▲ 1.9%</span></span>
+      <span>INR/USD <b>87.21</b> <span class="dn">▼ 0.6%</span></span>
+      <span>Gold <b>$3,118</b> <span class="up">▲ 0.8%</span></span>
+      <span>Nifty 50 <b>24,830</b> <span class="dn">▼ 0.4%</span></span>
+      <span>Sensex <b>81,205</b> <span class="dn">▼ 0.3%</span></span>
+      <span>FX Reserves <b>$642.1B</b> <span class="dn">▼ 0.2%</span></span>
+      <span>CPI India <b>5.8%</b> <span class="up">▲ 0.3%</span></span>
+      <span>Brent <b>$94.12</b> <span class="up">▲ 2.4%</span></span>
+      <span>WTI <b>$89.47</b> <span class="up">▲ 1.9%</span></span>
+      <span>INR/USD <b>87.21</b> <span class="dn">▼ 0.6%</span></span>
+      <span>Gold <b>$3,118</b> <span class="up">▲ 0.8%</span></span>
+      <span>Nifty 50 <b>24,830</b> <span class="dn">▼ 0.4%</span></span>
+      <span>Sensex <b>81,205</b> <span class="dn">▼ 0.3%</span></span>
+      <span>FX Reserves <b>$642.1B</b> <span class="dn">▼ 0.2%</span></span>
+      <span>CPI India <b>5.8%</b> <span class="up">▲ 0.3%</span></span>
+    </div>
+  </div>
+  <span>Open Intelligence</span>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <!-- India map SVG background -->
+  <div class="hero-map" aria-hidden="true">
+    <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stylized India outline + topographic feel -->
+      <defs>
+        <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#1a1612" stroke-width="0.4"/>
+        </pattern>
+      </defs>
+      <!-- Main India landmass — stylized hand-drawn -->
+      <path d="M 290 50
+               Q 340 60 380 90
+               Q 420 110 440 150
+               Q 460 195 450 240
+               Q 440 280 430 310
+               Q 420 340 405 365
+               Q 395 390 405 410
+               Q 415 435 430 460
+               Q 435 485 415 510
+               Q 390 535 360 555
+               Q 335 580 310 605
+               Q 295 630 285 655
+               Q 280 670 270 660
+               Q 260 635 250 605
+               Q 240 575 225 545
+               Q 215 515 205 485
+               Q 190 455 175 425
+               Q 155 395 140 360
+               Q 130 325 120 290
+               Q 115 255 125 220
+               Q 140 185 165 155
+               Q 190 125 220 100
+               Q 250 75 290 50 Z"
+            fill="#1a1612"
+            stroke="#1a1612"
+            stroke-width="1.5"
+            stroke-linejoin="round"/>
+      <!-- Topo lines inside -->
+      <path d="M 240 180 Q 290 175 340 200 Q 380 225 400 260" fill="none" stroke="#f4ede0" stroke-width="1" opacity="0.5"/>
+      <path d="M 200 240 Q 270 235 340 260 Q 390 285 420 320" fill="none" stroke="#f4ede0" stroke-width="1" opacity="0.4"/>
+      <path d="M 180 310 Q 260 305 340 330 Q 400 355 425 390" fill="none" stroke="#f4ede0" stroke-width="1" opacity="0.35"/>
+      <path d="M 170 380 Q 250 380 320 400 Q 380 420 415 450" fill="none" stroke="#f4ede0" stroke-width="1" opacity="0.3"/>
+      <path d="M 200 450 Q 270 455 330 475 Q 380 495 405 510" fill="none" stroke="#f4ede0" stroke-width="1" opacity="0.25"/>
+      <!-- Key city dots -->
+      <circle cx="240" cy="180" r="3" fill="#b8341c"/>
+      <text x="248" y="184" fill="#b8341c" font-size="11" font-family="Cormorant Garamond, serif" font-style="italic">Delhi</text>
+      <circle cx="225" cy="370" r="3" fill="#b8341c"/>
+      <text x="233" y="374" fill="#b8341c" font-size="11" font-family="Cormorant Garamond, serif" font-style="italic">Mumbai</text>
+      <circle cx="300" cy="490" r="3" fill="#b8341c"/>
+      <text x="308" y="494" fill="#b8341c" font-size="11" font-family="Cormorant Garamond, serif" font-style="italic">Bengaluru</text>
+      <circle cx="380" cy="290" r="3" fill="#b8341c"/>
+      <text x="388" y="294" fill="#b8341c" font-size="11" font-family="Cormorant Garamond, serif" font-style="italic">Kolkata</text>
+      <circle cx="325" cy="540" r="3" fill="#b8341c"/>
+      <text x="333" y="544" fill="#b8341c" font-size="11" font-family="Cormorant Garamond, serif" font-style="italic">Chennai</text>
+      <!-- Compass rose -->
+      <g transform="translate(510, 600)">
+        <circle r="22" fill="none" stroke="#1a1612" stroke-width="0.8"/>
+        <path d="M 0 -22 L 4 0 L 0 22 L -4 0 Z" fill="#1a1612"/>
+        <text x="0" y="-28" fill="#1a1612" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">N</text>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <span class="issue-tag">// Cover Feature · Strategic Intelligence Brief No. 026</span>
+      <div class="kicker">A South Asia Desk Investigation</div>
+      <h1>When a head of state asks a nation to <em>burn less fuel</em>, the message is rarely about fuel.</h1>
+      <p class="hero-deck">On May 10, 2026, Prime Minister Narendra Modi urged Indian citizens to conserve fuel, defer non-essential foreign travel, moderate gold purchases, and consider remote work. This issue decodes the systemic pressures behind that statement — and the probabilistic futures it anticipates.</p>
+      <div class="byline">
+        <span><b>Filed</b> 11 May 2026</span>
+        <span class="byline-sep">·</span>
+        <span><b>Read</b> 14 minutes</span>
+        <span class="byline-sep">·</span>
+        <span><b>Horizon</b> 6M — 24M</span>
+        <span class="byline-sep">·</span>
+        <span><b>Method</b> Open-Source Intelligence</span>
+      </div>
+    </div>
+    <aside class="signal-panel">
+      <div class="signal-row"><span class="label">Region</span><span class="value">India / IOR</span></div>
+      <div class="signal-row"><span class="label">Trigger</span><span class="value">10 May 2026</span></div>
+      <div class="signal-row"><span class="label">Concern</span><span class="value">Oil Supply</span></div>
+      <div class="signal-row"><span class="label">FX Risk</span><span class="value">High</span></div>
+      <div class="signal-row"><span class="label">Inflation</span><span class="value">Imported</span></div>
+      <div class="signal-row"><span class="label">Parallel</span><span class="value">1973 · 88%</span></div>
+      <div class="threat-section">
+        <div class="lbl">// Systemic Pressure Index</div>
+        <div class="threat-bar"><div class="threat-bar-fill"></div></div>
+        <div class="threat-marks">
+          <span>Calm</span>
+          <span class="active">Elevated · 68</span>
+          <span>Crisis</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<!-- ============ CONTENTS BAR ============ -->
+<nav class="contents-bar">
+  <div class="contents-inner">
+    <a href="#breakdown"><span class="nav-num">I</span> The Four Asks</a>
+    <a href="#why"><span class="nav-num">II</span> Why It Matters</a>
+    <a href="#parallels"><span class="nav-num">III</span> Parallels</a>
+    <a href="#timeline"><span class="nav-num">IV</span> Timeline</a>
+    <a href="#global"><span class="nav-num">V</span> Global Context</a>
+    <a href="#economic"><span class="nav-num">VI</span> Economic Impact</a>
+    <a href="#energy"><span class="nav-num">VII</span> Energy Markets</a>
+    <a href="#psych"><span class="nav-num">VIII</span> Public Mood</a>
+    <a href="#markets"><span class="nav-num">IX</span> Market Reaction</a>
+    <a href="#chains"><span class="nav-num">X</span> Second-Order</a>
+    <a href="#forecast"><span class="nav-num">XI</span> Forecast</a>
+    <a href="#scenario"><span class="nav-num">XII</span> Scenario 2028</a>
+    <a href="#matrix"><span class="nav-num">XIII</span> Risk Matrix</a>
+    <a href="#verdict"><span class="nav-num">XIV</span> Verdict</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 01 BREAKDOWN ============ -->
+<section id="breakdown">
+  <div class="sec-head">
+    <div class="sec-num">I / XIV</div>
+    <div>
+      <div class="sec-kicker">The Four Asks</div>
+      <div class="sec-title">A four-pillar request, <em>disguised as ordinary advice.</em></div>
+    </div>
+  </div>
+  <p class="lede">The Prime Minister's address bundled four distinct behavioral asks into a single civic appeal. Read separately, each targets a different stress point in India's external balance sheet — fuel imports, services outflows, capital preservation, and energy demand elasticity.</p>
+  <div class="breakdown-grid">
+    <div class="breakdown-cell">
+      <div class="breakdown-num">i.</div>
+      <h4>Fuel Conservation</h4>
+      <p>A direct demand-side throttle on imported crude. India imports roughly 85% of its oil; every percentage point of demand reduction trims billions from the annual import bill.</p>
+    </div>
+    <div class="breakdown-cell">
+      <div class="breakdown-num">ii.</div>
+      <h4>Defer Foreign Travel</h4>
+      <p>Targets the services-debit side of the balance of payments. Outbound tourism is a major foreign-exchange leak hidden inside the current account.</p>
+    </div>
+    <div class="breakdown-cell">
+      <div class="breakdown-num">iii.</div>
+      <h4>Moderate Gold Purchases</h4>
+      <p>Gold is India's second-largest import after oil. A psychological store-of-value during inflation — and a recurring forex headache for the Reserve Bank.</p>
+    </div>
+    <div class="breakdown-cell">
+      <div class="breakdown-num">iv.</div>
+      <h4>Work From Home</h4>
+      <p>Reactivates the pandemic-era demand suppression playbook. Each WFH day cuts urban commuting fuel by an estimated fifteen to twenty-two percent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 WHY ============ -->
+<section id="why">
+  <div class="sec-head">
+    <div class="sec-num">II / XIV</div>
+    <div>
+      <div class="sec-kicker">Why This Statement Matters</div>
+      <div class="sec-title">Public conservation messaging is a <em>leading indicator</em>, not a lagging one.</div>
+    </div>
+  </div>
+  <p class="lede">Governments rarely ask citizens to consume less unless private modelling already suggests the alternative is worse. The 1973 OPEC embargo, the 1979 Iranian crisis, and the 2022 European gas shock all began with voluntary appeals before becoming statutory rationing. Whether or not the underlying scenario materializes, the appeal itself is a confession of asymmetric risk: the cost of caution is small; the cost of inaction is large.</p>
+  <div class="risk-grid">
+    <div class="risk-card crit">
+      <div class="risk-header"><h4>Oil Supply Shock</h4><span class="risk-tag crit">Critical · P=0.72</span></div>
+      <p>Middle East flashpoints — Strait of Hormuz, Bab-el-Mandeb, regional escalation — could disrupt 15–20% of global seaborne crude. India's refinery throughput is structurally exposed.</p>
+    </div>
+    <div class="risk-card high">
+      <div class="risk-header"><h4>Foreign Exchange Pressure</h4><span class="risk-tag high">High · P=0.67</span></div>
+      <p>Every $10 sustained rise in Brent adds an estimated $15–18B to India's annual import bill. Forex reserves face simultaneous pressure from capital outflows and a weakening rupee.</p>
+    </div>
+    <div class="risk-card high">
+      <div class="risk-header"><h4>Imported Inflation</h4><span class="risk-tag high">High · P=0.66</span></div>
+      <p>Fuel feeds into transport, food logistics, and manufacturing input costs. Headline CPI typically follows crude with a 2–4 month lag, eroding household purchasing power.</p>
+    </div>
+    <div class="risk-card med">
+      <div class="risk-header"><h4>Growth Drag</h4><span class="risk-tag med">Medium · P=0.57</span></div>
+      <p>Consumption restraint, deferred discretionary spend, and corporate caution can compound into a 30–60 bps GDP shave over four quarters. The government appears willing to trade short-term growth for external stability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 PARALLELS ============ -->
+<section id="parallels">
+  <div class="sec-head">
+    <div class="sec-num">III / XIV</div>
+    <div>
+      <div class="sec-kicker">Historical Parallels</div>
+      <div class="sec-title">Three precedents. <em>One pattern.</em></div>
+    </div>
+  </div>
+  <p class="lede">Every era's energy crisis arrives wearing a slightly different costume. The mechanics, however, are remarkably stable: a supply disruption upstream, a price shock midstream, a behavioural request downstream. Below: the three closest historical analogs to the May 10 address, ranked by structural similarity.</p>
+  <div class="parallel-grid">
+    <div class="parallel-card">
+      <div class="parallel-year-wrap"><div class="parallel-year">1973</div></div>
+      <h4>OPEC Oil Embargo</h4>
+      <div class="parallel-country">Global · Energy Shock</div>
+      <div class="parallel-score"><span class="num">88</span><span class="lbl">Similarity Index</span></div>
+      <div class="parallel-list">
+        <div class="parallel-list-title">// Pattern Matches</div>
+        <ul>
+          <li>State-led conservation messaging</li>
+          <li>Geopolitical oil supply trigger</li>
+          <li>Inflation regime shift</li>
+          <li>Permanent efficiency push</li>
+        </ul>
+      </div>
+    </div>
+    <div class="parallel-card">
+      <div class="parallel-year-wrap"><div class="parallel-year">2020</div></div>
+      <h4>COVID Restrictions</h4>
+      <div class="parallel-country">Global · Behavioural Shock</div>
+      <div class="parallel-score"><span class="num">71</span><span class="lbl">Similarity Index</span></div>
+      <div class="parallel-list">
+        <div class="parallel-list-title">// Pattern Matches</div>
+        <ul>
+          <li>Work-from-home as policy lever</li>
+          <li>Mobility throttle</li>
+          <li>Behavioural civic appeal</li>
+          <li>Digital infrastructure leverage</li>
+        </ul>
+      </div>
+    </div>
+    <div class="parallel-card">
+      <div class="parallel-year-wrap"><div class="parallel-year">1991</div></div>
+      <h4>India BoP Crisis</h4>
+      <div class="parallel-country">India · Forex Shock</div>
+      <div class="parallel-score"><span class="num">64</span><span class="lbl">Similarity Index</span></div>
+      <div class="parallel-list">
+        <div class="parallel-list-title">// Pattern Matches</div>
+        <ul>
+          <li>Reserves under pressure</li>
+          <li>Import dependency stress</li>
+          <li>Civic caution narrative</li>
+          <li>Structural reform follow-on</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 TIMELINE ============ -->
+<section id="timeline">
+  <div class="sec-head">
+    <div class="sec-num">IV / XIV</div>
+    <div>
+      <div class="sec-kicker">Timeline Comparison</div>
+      <div class="sec-title">Five decades of <em>conservation appeals.</em></div>
+    </div>
+  </div>
+  <p>Each marker below denotes a publicly issued government conservation appeal during periods of energy or balance-of-payments stress. The cadence reveals a structural rhythm: roughly every twelve to eighteen years, the world re-encounters a version of the same supply shock — and the same vocabulary returns.</p>
+  <div class="timeline-wrap">
+    <div class="timeline-axis">
+      <div class="timeline-line"></div>
+      <div class="timeline-event" style="left: 4%"></div>
+      <div class="timeline-label top" style="left: 4%"><span class="yr">1973</span>OPEC Embargo</div>
+      <div class="timeline-event" style="left: 16%"></div>
+      <div class="timeline-label bot" style="left: 16%"><span class="yr">1979</span>Iran Revolution</div>
+      <div class="timeline-event" style="left: 36%"></div>
+      <div class="timeline-label top" style="left: 36%"><span class="yr">1991</span>India BoP Crisis</div>
+      <div class="timeline-event" style="left: 52%"></div>
+      <div class="timeline-label bot" style="left: 52%"><span class="yr">2008</span>Oil Peak $147</div>
+      <div class="timeline-event" style="left: 70%"></div>
+      <div class="timeline-label top" style="left: 70%"><span class="yr">2020</span>COVID Throttle</div>
+      <div class="timeline-event" style="left: 82%"></div>
+      <div class="timeline-label bot" style="left: 82%"><span class="yr">2022</span>EU Gas Crisis</div>
+      <div class="timeline-event now" style="left: 96%"></div>
+      <div class="timeline-label top now" style="left: 96%"><span class="yr">2026</span>India Appeal</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 GLOBAL CONTEXT ============ -->
+<section id="global">
+  <div class="sec-head">
+    <div class="sec-num">V / XIV</div>
+    <div>
+      <div class="sec-kicker">Global Context</div>
+      <div class="sec-title">The wider stage: a <em>multi-front pressure system.</em></div>
+    </div>
+  </div>
+  <p class="lede">The May 10 appeal does not occur in isolation. It sits inside a global macro environment defined by three intersecting stressors — geopolitical fragmentation, energy market reordering, and a multipolar currency regime in slow rotation. India's response is one node in a larger adaptive pattern.</p>
+  <div class="two-col">
+    <div class="data-panel">
+      <h4>Geopolitical Pressure Vectors</h4>
+      <div class="panel-sub">// Reading No. V.1</div>
+      <div class="metric-row">
+        <div class="metric-name">Middle East tensions</div>
+        <div><span class="metric-tag up">Elevated</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar" data-w="86"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Red Sea / Hormuz risk</div>
+        <div><span class="metric-tag up">High</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar" data-w="78"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">OPEC+ production discipline</div>
+        <div><span class="metric-tag flat">Coherent</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar gold" data-w="64"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">US strategic reserve buffer</div>
+        <div><span class="metric-tag down">Thinning</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar teal" data-w="42"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Sanctions regime complexity</div>
+        <div><span class="metric-tag up">High</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar indigo" data-w="74"></div></div>
+      </div>
+    </div>
+    <div class="data-panel">
+      <h4>India External Exposure</h4>
+      <div class="panel-sub">// Reading No. V.2</div>
+      <div class="metric-row">
+        <div class="metric-name">Oil import dependency</div>
+        <div><span class="metric-val">85%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar" data-w="85"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Forex cover (months of imports)</div>
+        <div><span class="metric-val">10.2</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar teal" data-w="68"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Current account deficit risk</div>
+        <div><span class="metric-tag up">Rising</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar gold" data-w="58"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Renewable capacity share</div>
+        <div><span class="metric-val">44%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar teal" data-w="44"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Strategic petroleum reserve</div>
+        <div><span class="metric-tag flat">Limited</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar olive" data-w="36"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 ECONOMIC ============ -->
+<section id="economic">
+  <div class="sec-head">
+    <div class="sec-num">VI / XIV</div>
+    <div>
+      <div class="sec-kicker">Economic Impact Analysis</div>
+      <div class="sec-title">The macro arithmetic: <em>small inputs, large outputs.</em></div>
+    </div>
+  </div>
+  <p>India's macro vulnerability to oil is non-linear. Below a Brent threshold of roughly $80, the impact is absorbable. Above $100, the chain reaction — current account deficit widening, rupee depreciation, imported inflation, central bank tightening — compounds rapidly. The Prime Minister's appeal targets demand precisely because supply is exogenous.</p>
+  <div class="two-col">
+    <div class="data-panel">
+      <h4>Macro Sensitivity Coefficients</h4>
+      <div class="panel-sub">// Reading No. VI.1</div>
+      <div class="metric-row">
+        <div class="metric-name">CPI sensitivity to +$10 Brent</div>
+        <div><span class="metric-val">+38 bps</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar gold" data-w="55"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">CAD/GDP sensitivity to +$10 Brent</div>
+        <div><span class="metric-val">+40 bps</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar" data-w="60"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">INR depreciation per +$10 Brent</div>
+        <div><span class="metric-val">~1.8%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar indigo" data-w="48"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">GDP growth drag per +$10 Brent</div>
+        <div><span class="metric-val">−15 bps</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar teal" data-w="35"></div></div>
+      </div>
+    </div>
+    <div class="data-panel">
+      <h4>Policy Response Probability</h4>
+      <div class="panel-sub">// Reading No. VI.2</div>
+      <div class="metric-row">
+        <div class="metric-name">Fuel excise cut</div>
+        <div><span class="metric-val">62%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar gold" data-w="62"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">RBI FX intervention</div>
+        <div><span class="metric-val">81%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar" data-w="81"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Gold import duty hike</div>
+        <div><span class="metric-val">54%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar indigo" data-w="54"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Strategic discount oil deals</div>
+        <div><span class="metric-val">73%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar teal" data-w="73"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-name">Subsidy reintroduction</div>
+        <div><span class="metric-val">46%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar olive" data-w="46"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 ENERGY CHART ============ -->
+<section id="energy">
+  <div class="sec-head">
+    <div class="sec-num">VII / XIV</div>
+    <div>
+      <div class="sec-kicker">Energy Market Analysis</div>
+      <div class="sec-title">A twenty-four-month <em>price-regime projection.</em></div>
+    </div>
+  </div>
+  <p class="lede">Three modelled paths for Brent crude across the next twenty-four months, anchored on current geopolitical inputs. The base case assumes containment of regional tensions; the stress case assumes a partial Hormuz disruption; the de-escalation case assumes diplomatic normalization. India's appeal is most rational under the red — stress — curve.</p>
+  <div class="chart-shell">
+    <div class="chart-head">
+      <div>
+        <div class="chart-title">Brent Crude · Modelled Price Paths</div>
+        <div class="chart-sub">USD per barrel · monthly midpoint · 2026 — 2028</div>
+      </div>
+      <div class="chart-legend">
+        <span><i></i>Stress case</span>
+        <span><i class="b"></i>Base case</span>
+        <span><i class="c"></i>De-escalation</span>
+      </div>
+    </div>
+    <svg id="priceChart" viewBox="0 0 800 360" preserveAspectRatio="none"></svg>
+  </div>
+</section>
+
+<!-- ============ 08 PSYCHOLOGY ============ -->
+<section id="psych">
+  <div class="sec-head">
+    <div class="sec-num">VIII / XIV</div>
+    <div>
+      <div class="sec-kicker">Public Psychology</div>
+      <div class="sec-title">When austerity meets <em>crisis fatigue.</em></div>
+    </div>
+  </div>
+  <p class="lede">Public response to government conservation messaging is mediated by trust, fatigue, and the history of prior appeals. India's online discourse around the May 10 statement reveals a population that has internalized the vocabulary of crisis — and now treats it with skepticism, humour, and reflexive distance.</p>
+  <div class="psych-grid">
+    <div class="psych-card">
+      <span class="quote-mark">"</span>
+      <h5>Crisis Fatigue</h5>
+      <p>Cumulative exposure to pandemic, inflation, and global instability has compressed the public's emotional bandwidth for new appeals.</p>
+    </div>
+    <div class="psych-card">
+      <span class="quote-mark">"</span>
+      <h5>Inflation Sensitivity</h5>
+      <p>Household budgets are already calibrated to higher prices. Any further signal is filtered through cost-of-living anxiety.</p>
+    </div>
+    <div class="psych-card">
+      <span class="quote-mark">"</span>
+      <h5>Austerity Skepticism</h5>
+      <p>Trust in top-down conservation requests declines with each iteration. Memes function as low-cost dissent.</p>
+    </div>
+    <div class="psych-card">
+      <span class="quote-mark">"</span>
+      <h5>Humour as Defence</h5>
+      <p>Social media trolling is not opposition — it is psychological insulation against the implication of harder constraints ahead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 MARKET ============ -->
+<section id="markets">
+  <div class="sec-head">
+    <div class="sec-num">IX / XIV</div>
+    <div>
+      <div class="sec-kicker">Market Reaction</div>
+      <div class="sec-title">Sector-by-sector <em>directional read.</em></div>
+    </div>
+  </div>
+  <table class="sector-table">
+    <thead>
+      <tr>
+        <th style="width:24%">Sector</th>
+        <th style="width:19%">Direction</th>
+        <th style="width:14%">Conviction</th>
+        <th>Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Oil & Gas Upstream</td>
+        <td><span class="impact-pill vol">High Volatility</span></td>
+        <td><span class="heat-cell"><i style="width:85%;background:var(--gold)"></i></span></td>
+        <td>Caught between price upside and demand-suppression policy risk</td>
+      </tr>
+      <tr>
+        <td>Airlines</td>
+        <td><span class="impact-pill neg">Negative</span></td>
+        <td><span class="heat-cell"><i style="width:78%;background:var(--accent)"></i></span></td>
+        <td>Fuel cost pass-through limited; deferred travel weighs on bookings</td>
+      </tr>
+      <tr>
+        <td>Remote-Work Technology</td>
+        <td><span class="impact-pill pos">Positive</span></td>
+        <td><span class="heat-cell"><i style="width:62%;background:var(--teal)"></i></span></td>
+        <td>Collaboration software, secure access, hybrid hardware re-bid</td>
+      </tr>
+      <tr>
+        <td>Gold & Jewellery Retail</td>
+        <td><span class="impact-pill sens">Policy Sensitive</span></td>
+        <td><span class="heat-cell"><i style="width:68%;background:var(--indigo)"></i></span></td>
+        <td>Duty risk; possible monetization push from informal stocks</td>
+      </tr>
+      <tr>
+        <td>Electric Vehicles</td>
+        <td><span class="impact-pill pos">Long-Term Positive</span></td>
+        <td><span class="heat-cell"><i style="width:81%;background:var(--teal)"></i></span></td>
+        <td>Behavioural re-anchoring around fuel cost reinforces EV thesis</td>
+      </tr>
+      <tr>
+        <td>FMCG / Consumer Staples</td>
+        <td><span class="impact-pill neg">Margin Pressure</span></td>
+        <td><span class="heat-cell"><i style="width:56%;background:var(--accent)"></i></span></td>
+        <td>Input-cost pass-through capped by demand softness</td>
+      </tr>
+      <tr>
+        <td>Commercial Real Estate</td>
+        <td><span class="impact-pill neg">Demand Drag</span></td>
+        <td><span class="heat-cell"><i style="width:54%;background:var(--accent)"></i></span></td>
+        <td>Renewed WFH signalling weighs on office absorption</td>
+      </tr>
+      <tr>
+        <td>Renewables / Solar</td>
+        <td><span class="impact-pill pos">Structural Tailwind</span></td>
+        <td><span class="heat-cell"><i style="width:88%;background:var(--teal)"></i></span></td>
+        <td>Energy-security narrative accelerates policy and capital flows</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 10 CHAINS ============ -->
+<section id="chains">
+  <div class="sec-head">
+    <div class="sec-num">X / XIV</div>
+    <div>
+      <div class="sec-kicker">Second-Order Effects</div>
+      <div class="sec-title">Three cascade paths, mapped <em>node-by-node.</em></div>
+    </div>
+  </div>
+  <p class="lede">Headlines describe first-order effects. The interesting territory is downstream — where each behavioural shift triggers a ripple across adjacent systems. Below: three probability-weighted causal chains traced from the May 10 appeal to its likely structural endpoints.</p>
+
+  <div class="chain-card">
+    <div class="chain-head">
+      <div class="chain-name">Chain A · The Behavioural Cascade</div>
+      <div class="chain-prob"><span class="num">62</span>% probability</div>
+    </div>
+    <div class="chain-steps">
+      <div class="chain-node">Fuel conservation</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Reduced travel</div><span class="chain-arrow">→</span>
+      <div class="chain-node">WFH expansion</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Digital dependency</div><span class="chain-arrow">→</span>
+      <div class="chain-node">CRE slowdown</div>
+    </div>
+  </div>
+
+  <div class="chain-card">
+    <div class="chain-head">
+      <div class="chain-name">Chain B · The Inflation Cascade</div>
+      <div class="chain-prob"><span class="num">74</span>% probability</div>
+    </div>
+    <div class="chain-steps">
+      <div class="chain-node">Oil price rise</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Transport costs ↑</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Food inflation</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Consumer spend ↓</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Growth drag</div>
+    </div>
+  </div>
+
+  <div class="chain-card">
+    <div class="chain-head">
+      <div class="chain-name">Chain C · The External-Balance Cascade</div>
+      <div class="chain-prob"><span class="num">58</span>% probability</div>
+    </div>
+    <div class="chain-steps">
+      <div class="chain-node">Forex preservation</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Imports ↓</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Domestic mfg ↑</div><span class="chain-arrow">→</span>
+      <div class="chain-node">Supply chain rewire</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 FORECAST ============ -->
+<section id="forecast">
+  <div class="sec-head">
+    <div class="sec-num">XI / XIV</div>
+    <div>
+      <div class="sec-kicker">Probabilistic Forecast</div>
+      <div class="sec-title">Three horizons, <em>three probability stacks.</em></div>
+    </div>
+  </div>
+  <p>Each horizon assumes the May 10 appeal is the first move in a longer sequence, not an isolated event. Probability values are estimates derived from analog precedent, current macro positioning, and policy reaction functions — not point predictions.</p>
+  <div class="forecast-grid">
+    <div class="forecast-col">
+      <div class="forecast-horizon">// H + 6M</div>
+      <div class="forecast-period">Six Months</div>
+      <div class="forecast-summary">Energy concerns and inflation discussions likely remain elevated if Middle East tensions persist. Real-economy adaptation begins in pockets — corporate WFH policies, fleet electrification, hedging desks active.</div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Fuel price increase</span><span class="forecast-prob-val">72%</span></div><div class="forecast-prob-bar"><i data-w="72"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Inflation pressure</span><span class="forecast-prob-val">66%</span></div><div class="forecast-prob-bar"><i data-w="66"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Market volatility</span><span class="forecast-prob-val">61%</span></div><div class="forecast-prob-bar"><i data-w="61"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Temporary WFH growth</span><span class="forecast-prob-val">49%</span></div><div class="forecast-prob-bar"><i data-w="49"></i></div></div>
+    </div>
+    <div class="forecast-col">
+      <div class="forecast-horizon">// H + 12M</div>
+      <div class="forecast-period">One Year</div>
+      <div class="forecast-summary">India accelerates domestic energy diversification and digital infrastructure adaptation. Renewable tenders expand; EV penetration crosses inflection in two-wheelers and commercial fleets; gold monetization revisited.</div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Energy policy changes</span><span class="forecast-prob-val">68%</span></div><div class="forecast-prob-bar"><i data-w="68"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Renewable energy push</span><span class="forecast-prob-val">74%</span></div><div class="forecast-prob-bar"><i data-w="74"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Consumer slowdown</span><span class="forecast-prob-val">57%</span></div><div class="forecast-prob-bar"><i data-w="57"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Digital infra growth</span><span class="forecast-prob-val">63%</span></div><div class="forecast-prob-bar"><i data-w="63"></i></div></div>
+    </div>
+    <div class="forecast-col">
+      <div class="forecast-horizon">// H + 24M</div>
+      <div class="forecast-period">Two Years</div>
+      <div class="forecast-summary">Structural shifts crystallize. Energy policy realigns around resilience over cost; transportation behaviour shifts permanently; hybrid work stabilizes as default in white-collar India.</div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Higher energy self-reliance</span><span class="forecast-prob-val">77%</span></div><div class="forecast-prob-bar"><i data-w="77"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Behavioural consumption shift</span><span class="forecast-prob-val">59%</span></div><div class="forecast-prob-bar"><i data-w="59"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">Stronger remote culture</span><span class="forecast-prob-val">52%</span></div><div class="forecast-prob-bar"><i data-w="52"></i></div></div>
+      <div class="forecast-prob"><div class="forecast-prob-head"><span class="forecast-prob-name">EV adoption growth</span><span class="forecast-prob-val">71%</span></div><div class="forecast-prob-bar"><i data-w="71"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 SCENARIO ============ -->
+<section id="scenario">
+  <div class="sec-head">
+    <div class="sec-num">XII / XIV</div>
+    <div>
+      <div class="sec-kicker">Future Scenario Simulation</div>
+      <div class="sec-title">2028 — <em>Persistent global energy instability.</em></div>
+    </div>
+  </div>
+  <div class="scenario-panel">
+    <div class="scenario-tag">// Simulation · Baseline World State · 2028</div>
+    <div class="scenario-title">If geopolitical instability persists and energy prices remain volatile, governments globally pivot from optimization to resilience.</div>
+    <div class="scenario-body">In this world-state, the May 10 appeal is recognized in retrospect as an early signal in a broader pattern. Conservation messaging stops being episodic and becomes structural. Remote work, local production, energy independence, and digital economic systems compound into a new operating baseline. The premium on optionality — multi-sourced energy, multi-modal work, multi-currency reserves — outweighs the premium on efficiency. Nations that build flexibility into their economic architecture outperform those that doubled down on global integration alone.</div>
+    <ul class="outcome-list">
+      <li>Hybrid work normalizes as the default white-collar arrangement</li>
+      <li>Fuel-efficient and electric transportation demand surges past prior projections</li>
+      <li>Energy independence becomes a top-tier national priority across emerging markets</li>
+      <li>Digital infrastructure spending accelerates beyond 2020 pandemic baseline</li>
+      <li>Consumer behaviour shifts permanently toward defensive savings and store-of-value assets</li>
+      <li>Friend-shoring and regional supply chains displace cost-only sourcing logic</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 13 MATRIX ============ -->
+<section id="matrix">
+  <div class="sec-head">
+    <div class="sec-num">XIII / XIV</div>
+    <div>
+      <div class="sec-kicker">Risk Matrix</div>
+      <div class="sec-title">Probability versus impact, <em>nine cells of risk.</em></div>
+    </div>
+  </div>
+  <p>The matrix maps identified risks by their probability of materialization against their systemic impact if they do. High-probability / high-impact risks demand active hedging; low-probability / extreme-impact risks demand contingency planning. The empty cells are themselves a signal: real risk is concentrated.</p>
+  <div class="matrix-wrap">
+    <div class="matrix-yaxis">
+      <span>HIGH IMPACT</span><span>MEDIUM</span><span>LOW</span>
+    </div>
+    <div class="matrix-grid">
+      <div class="matrix-cell crit">
+        <h5>High Prob · High Impact</h5>
+        <ul>
+          <li>Energy inflation</li>
+          <li>Supply chain stress</li>
+          <li>Public dissatisfaction</li>
+        </ul>
+      </div>
+      <div class="matrix-cell high">
+        <h5>Med Prob · High Impact</h5>
+        <ul>
+          <li>Currency pressure</li>
+          <li>Economic slowdown</li>
+          <li>Consumer spending pullback</li>
+        </ul>
+      </div>
+      <div class="matrix-cell low">
+        <h5>Low Prob · Extreme Impact</h5>
+        <ul>
+          <li>Major regional conflict escalation</li>
+          <li>Severe global oil disruption</li>
+          <li>Hormuz / Bab-el-Mandeb closure</li>
+        </ul>
+      </div>
+      <div class="matrix-cell high">
+        <h5>High Prob · Med Impact</h5>
+        <ul>
+          <li>Discretionary spend compression</li>
+          <li>Outbound tourism dip</li>
+          <li>Gold demand softening</li>
+        </ul>
+      </div>
+      <div class="matrix-cell med">
+        <h5>Med Prob · Med Impact</h5>
+        <ul>
+          <li>Hybrid work institutionalization</li>
+          <li>EV adoption acceleration</li>
+          <li>Renewable tender expansion</li>
+        </ul>
+      </div>
+      <div class="matrix-cell low">
+        <h5>Low Prob · Med Impact</h5>
+        <ul>
+          <li>Statutory rationing</li>
+          <li>Capital controls reintroduction</li>
+        </ul>
+      </div>
+      <div class="matrix-cell med">
+        <h5>High Prob · Low Impact</h5>
+        <ul>
+          <li>Social media backlash cycles</li>
+          <li>Short-term sectoral volatility</li>
+        </ul>
+      </div>
+      <div class="matrix-cell low">
+        <h5>Med Prob · Low Impact</h5>
+        <ul>
+          <li>Symbolic policy gestures</li>
+          <li>Voluntary corporate WFH</li>
+        </ul>
+      </div>
+      <div class="matrix-cell low">
+        <h5>Low Prob · Low Impact</h5>
+        <ul>
+          <li>Minor regulatory tweaks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="matrix-xaxis">
+    <span>HIGH PROBABILITY</span>
+    <span>MEDIUM PROBABILITY</span>
+    <span>LOW PROBABILITY</span>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 14 VERDICT ============ -->
+<section id="verdict" style="border-bottom:none;padding:0">
+  <div class="verdict-wrap">
+    <div class="verdict-inner">
+      <div class="verdict-stamp">// Final Verdict · XIV / XIV</div>
+      <h2>The deeper story is not <em>fuel conservation.</em> It is preparation for a more volatile, resource-sensitive global order.</h2>
+      <p class="verdict-body">The May 10 statement is best read as a public-facing artifact of private modelling. Across history — 1973, 1979, 1991, 2008, 2020, 2022 — governments have asked citizens to consume less only when the asymmetric risk profile of the alternative became unfavourable. The vocabulary is recurring; the underlying mechanism is consistent. Whether or not the worst case materializes, the appeal itself is a confession: the upside of caution is small, the downside of complacency is large enough to justify political capital.</p>
+      <p class="verdict-body">India's external balance is the immediate concern. The longer arc is structural — a transition from optimization-era thinking (cheapest source, fastest route, lowest inventory) to resilience-era thinking (multi-sourced energy, regional supply chains, hybrid labour arrangements, defensive household balance sheets). The May 10 appeal is one early note in that broader rearrangement.</p>
+      <div class="verdict-pulls">
+        <div>
+          <h6>// Most Important Signal</h6>
+          <p>Governments often begin public conservation messaging <em>before</em> larger economic pressure becomes visible to markets.</p>
+        </div>
+        <div>
+          <h6>// Key Takeaway</h6>
+          <p>The deeper story is not fuel conservation itself, but preparation for a more volatile and resource-sensitive global economic environment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLOPHON ============ -->
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="colophon-title"><em>The</em> Signal Quarterly</div>
+    <div>Vol. XII · <b>No. 026</b> · South Asia Desk</div>
+    <div>Open-Source Analytical · <b>Not Investment Advice</b></div>
+    <div>11.05.2026</div>
+  </div>
+</footer>
+
+<script>
+  // ============ Animate bars on scroll ============
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const bars = e.target.querySelectorAll('[data-w]');
+        bars.forEach((b, i) => {
+          setTimeout(() => { b.style.width = b.dataset.w + '%'; }, i * 70);
+        });
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+
+  // ============ Active nav highlighting ============
+  const navLinks = document.querySelectorAll('.contents-inner a');
+  const sectionEls = Array.from(navLinks).map(l => document.querySelector(l.getAttribute('href')));
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.getAttribute('id');
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
+  sectionEls.forEach(s => s && navIo.observe(s));
+
+  // ============ Brent price chart ============
+  function renderChart() {
+    const svg = document.getElementById('priceChart');
+    if (!svg) return;
+    const W = 800, H = 360;
+    const padL = 56, padR = 30, padT = 28, padB = 42;
+    const innerW = W - padL - padR;
+    const innerH = H - padT - padB;
+
+    const months = ['M26','J','J','A','S','O','N','D','J27','F','M','A','M','J','J','A','S','O','N','D','J28','F','M','A'];
+    const stress     = [92,95,98,103,108,112,115,118,121,119,116,114,112,110,108,107,106,105,104,103,102,101,100,99];
+    const base       = [88,89,91,93,94,95,96,96,95,94,93,92,91,90,89,89,88,87,87,86,86,85,85,84];
+    const deescalate = [86,84,82,80,78,76,75,74,73,72,72,71,70,70,69,68,68,67,67,66,66,65,65,64];
+
+    const minV = 55, maxV = 130;
+    const xStep = innerW / (months.length - 1);
+    const xy = (i, v) => [padL + i * xStep, padT + (1 - (v - minV) / (maxV - minV)) * innerH];
+
+    let html = '';
+    // Background
+    html += `<rect x="0" y="0" width="${W}" height="${H}" fill="#f4ede0"/>`;
+
+    // Grid + axis labels
+    for (let i = 0; i <= 5; i++) {
+      const y = padT + (i / 5) * innerH;
+      const val = Math.round(maxV - (i / 5) * (maxV - minV));
+      html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#c4b89c" stroke-width="1" stroke-dasharray="2,4"/>`;
+      html += `<text x="${padL - 12}" y="${y + 4}" fill="#7a7064" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="end">$${val}</text>`;
+    }
+    [0, 6, 12, 18, 23].forEach(i => {
+      const [x] = xy(i, minV);
+      html += `<text x="${x}" y="${H - padB + 22}" fill="#7a7064" font-size="11" font-family="JetBrains Mono,monospace" text-anchor="middle">${months[i]}</text>`;
+    });
+
+    function buildPath(data) {
+      return data.map((v, i) => {
+        const [x, y] = xy(i, v);
+        return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+      }).join(' ');
+    }
+
+    // Stress area fill
+    const stressArea = buildPath(stress) +
+      ` L ${xy(stress.length - 1, minV)[0]},${xy(0, minV)[1]} L ${xy(0, minV)[0]},${xy(0, minV)[1]} Z`;
+    html += `<defs>
+      <linearGradient id="stressGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b8341c" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#b8341c" stop-opacity="0"/>
+      </linearGradient>
+    </defs>`;
+    html += `<path d="${stressArea}" fill="url(#stressGrad)"/>`;
+
+    // Threshold line
+    const [, y100] = xy(0, 100);
+    html += `<line x1="${padL}" y1="${y100}" x2="${W - padR}" y2="${y100}" stroke="#b8341c" stroke-width="1" stroke-dasharray="6,4" opacity="0.7"/>`;
+    html += `<text x="${W - padR - 8}" y="${y100 - 8}" fill="#b8341c" font-size="10" font-family="JetBrains Mono,monospace" text-anchor="end" letter-spacing="1">STRESS THRESHOLD · $100</text>`;
+
+    // Lines
+    html += `<path d="${buildPath(deescalate)}" fill="none" stroke="#1f5f5b" stroke-width="1.8" stroke-dasharray="5,3"/>`;
+    html += `<path d="${buildPath(base)}" fill="none" stroke="#2a3a6b" stroke-width="1.8"/>`;
+    html += `<path d="${buildPath(stress)}" fill="none" stroke="#b8341c" stroke-width="2.4"/>`;
+
+    // End markers
+    [[stress, '#b8341c'], [base, '#2a3a6b'], [deescalate, '#1f5f5b']].forEach(([data, color]) => {
+      const [x, y] = xy(data.length - 1, data[data.length - 1]);
+      html += `<circle cx="${x}" cy="${y}" r="4.5" fill="${color}"/>`;
+      html += `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${color}" stroke-width="1" opacity="0.4"/>`;
+      html += `<text x="${x + 14}" y="${y + 4}" fill="${color}" font-size="12" font-family="JetBrains Mono,monospace" font-weight="500">$${data[data.length-1]}</text>`;
+    });
+
+    svg.innerHTML = html;
+  }
+  renderChart();
+</script>
+
+</body>
+</html>
